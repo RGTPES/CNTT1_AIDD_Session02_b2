@@ -66,6 +66,20 @@ if (command === 'add') {
   item.done = true;
   saveData(data);
   console.log(`Đã xong #${item.id}: ${item.title}`);
+} else if (command === 'rename') {
+  const id = parseId(args[0]);
+  const newTitle = args[1];
+  if (typeof newTitle !== 'string' || newTitle.trim() === '') {
+    fail('Tên việc mới không được rỗng.');
+  }
+  const data = loadData();
+  const item = data.items.find(t => t.id === id);
+  if (!item) {
+    fail(`Không tìm thấy việc #${id}.`);
+  }
+  item.title = newTitle.trim();
+  saveData(data);
+  console.log(`Đã đổi tên #${item.id}: ${item.title}`);
 } else {
-  fail('Cách dùng: node todo.js <add|list|done> [tham số]');
+  fail('Cách dùng: node todo.js <add|list|done|rename> [tham số]');
 }
